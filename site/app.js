@@ -2,6 +2,7 @@ import registry from '../swift/iban-registry.json'
 import {bind} from '../js/dom.js'
 import {analyze} from '../js/core.js'
 import '../js/element.js'
+import {guide} from './guides.js'
 import {snippets} from './snippets.js'
 
 const $=selector=>document.querySelector(selector)
@@ -38,7 +39,6 @@ function update(next){
   $('#length').textContent=state.value.length+' / '+(c?.length||34)
   $('#keyboard').textContent=({alpha:'Buchstaben',numeric:'Ziffern',alphanumeric:'Buchstaben + Ziffern'})[state.keyboard]||'–'
   $('#guidance').textContent=state.keyboard ? 'Tastatur · '+$('#keyboard').textContent : ''
-  $('#digits').hidden=state.keyboard!=='alphanumeric'
   $('#checksum').textContent=({valid:'Gültig',checksum:'Fehlerhaft',incomplete:'Ausstehend',format:'Format prüfen'})[state.status]
   $('#checksum').dataset.status=state.status
   $('#copy').disabled=!state.valid
@@ -78,16 +78,17 @@ async function switchTo(name){
     const draft=state.value, start=input?.selectionStart, end=input?.selectionEnd
     if(state.status==='format'){message('Bitte zuerst die Lücke in der IBAN korrigieren.');return}
     const container=document.createElement('div')
+    container.setAttribute('data-iban-digits','')
     let ready=false
     const destroy=await adapter.mount(container,s=>{if(ready) update(s)})
     dispose?.()
     host.replaceChildren(container)
+    const row=container.querySelector('[data-iban-row]')
+    $('#digits').replaceChildren(row)
     input=host.querySelector('input:not([type=hidden])')
     input.id='iban'
     input.placeholder='IBAN eingeben'
-    input.autocomplete='off'
     input.setAttribute('aria-label','IBAN')
-    input.setAttribute('autocorrect','off')
     ready=true
     setValue(draft,false)
     if(start!=null){
@@ -101,21 +102,6 @@ async function switchTo(name){
     showSnippet()
   }catch(err){console.error(err);message('Komponente konnte nicht geladen werden.')}
   finally {host.ariaBusy='false'}
-}
-for (const digit of '1234567890'){
-  const button=document.createElement('button')
-  button.type='button'
-  button.textContent=digit
-  button.onpointerdown=e=>e.preventDefault()
-  button.onclick=()=>{
-    if(state.keyboard!=='alphanumeric') return
-    input.focus({preventScroll:true})
-    const data={inputType:'insertText',data:digit,bubbles:true}
-    input.dispatchEvent(new InputEvent('beforeinput',data))
-    input.setRangeText(digit,input.selectionStart,input.selectionEnd,'end')
-    input.dispatchEvent(new InputEvent('input',data))
-  }
-  $('#digits').append(button)
 }
 // WebKit snaps a first tap to word boundaries. The playground uses an
 // unpadded, left-aligned monospace input, including its grouping spaces.
@@ -194,9 +180,19 @@ $('#theme').onclick=()=>{
   $('#themes').style.cssText='left:'+Math.max(8,rect.right-152)+'px;top:'+(rect.bottom+8)+'px'
 }
 for(const name of Object.keys(snippets)) platform.add(new Option(name,name))
+let topic='setup'
+for(const button of document.querySelectorAll('[data-topic]')) button.onclick=()=>{
+  topic=button.dataset.topic
+  for(const item of document.querySelectorAll('[data-topic]')) item.ariaPressed=String(item===button)
+  showSnippet()
+}
 function showSnippet(){
-  const [file,source]=snippets[platform.value]
-  $('#filename').textContent=file
+  const file=snippets[platform.value][0]
+  const [description,source,title,extra]=guide(platform.value,topic)
+  $('#explanation').textContent=description
+  $('#filename').textContent=title??file
+  $('#extra').hidden=!extra
+  $('#extra code').textContent=extra??''
   $('#file').href='./dist/'+file
   $('#file span').textContent=file+' herunterladen'
   const code=$('code')
@@ -208,6 +204,7 @@ function showSnippet(){
   }
 }
 platform.onchange=showSnippet
+$('#copyExtra').onclick=()=>copy($('#extra code').textContent)
 $('#snippet').onclick=()=>copy($('code').textContent)
 $('#waves').innerHTML='<svg viewBox="0 0 1440 330" preserveAspectRatio="none">'+
   Array.from({length:19},(_,n)=>'<path d="M-20 '+(38+n*9)+' C 210 '+(10+n*15)+' 190 '+(305-n*8)+' 505 250 M930 236 C1200 '+(237-n*11)+' 1240 '+(18+n*14)+' 1460 '+(16+n*9)+'"/>').join('')+'</svg>'

@@ -35,6 +35,9 @@ try {
     await tab.click()
     await page.waitForFunction(name=>document.querySelector('#mount').dataset.active===name,await tab.getAttribute('data-name'))
     assert.equal(await input.inputValue(),sample)
+    for(const [key,value] of Object.entries({autocomplete:'off',autocorrect:'off',autocapitalize:'characters',spellcheck:'false'})){
+      assert.equal(await input.getAttribute(key),value)
+    }
     await input.evaluate(el=>{el.focus();el.setSelectionRange(7,7);el.dispatchEvent(new Event('click'))})
     assert.equal(await input.getAttribute('inputmode'),'text')
     await input.press('Backspace')
@@ -56,7 +59,15 @@ try {
   }
   for(const [platform,[file,code]] of Object.entries(snippets)){
     await page.selectOption('#platform',platform)
+    await page.click('[data-topic="setup"]')
     assert.equal(await page.textContent('code'),code)
+    assert.ok(!code.includes('autocomplete='))
+    for(const topic of ['style','keyboard']){
+      await page.click('[data-topic="'+topic+'"]')
+      assert.ok((await page.textContent('#explanation')).length>30)
+      assert.notEqual(await page.textContent('code'),code)
+      assert.ok((await page.textContent('code')).trim().length>10)
+    }
     const path=await page.locator('#file').getAttribute('href')
     assert.equal(path,'./dist/'+file)
     assert.ok((await page.request.get(new URL(path,page.url()).href)).ok())
@@ -70,6 +81,11 @@ try {
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),sample.replaceAll(' ',''))
   await page.click('#snippet')
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.textContent('code'))
+  await page.selectOption('#platform','Vanilla JS')
+  await page.click('[data-topic="keyboard"]')
+  await page.click('#copyExtra')
+  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/data-iban-row/)
+  await page.click('[data-topic="setup"]')
   const pending=page.waitForEvent('download')
   await page.click('.primary')
   assert.equal((await pending).suggestedFilename(),'SmartIBANInput.zip')
@@ -152,6 +168,10 @@ try {
       await mobile.screenshot({path:'build/'+name.replaceAll(' ','')+'Dark.png',fullPage:true})
       assert.deepEqual(failures,[])
       console.log(name,'touch tests OK')
+      await mobile.tap('[data-topic="keyboard"]')
+      assert.equal(await mobile.isVisible('#extra'),true)
+      await mobile.tap('[data-topic="style"]')
+      assert.match(await mobile.textContent('code'),/data-iban-status/)
       await mobile.setViewportSize({width:320,height:568})
       assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       assert.equal(await mobile.locator('#tabs button:visible').count(),5)

@@ -31,7 +31,7 @@
 <button data-name="Web Component" aria-label="Web Component" title="Web Component">@icon(blocks)<span class="full">Web Component</span><span class="short">WC</span></button>
 </div>
 <div class="split">
-<form id="editor" autocomplete="off">
+<form id="editor">
   <div class="line"><label for="iban">IBAN</label><button id="clear" type="button">@icon(rotate-ccw) Leeren</button></div>
   <div class="field"><div id="mount"></div><span class="good">@icon(circle-check)</span><span class="bad">@icon(circle-alert)</span></div>
   <div id="guidance"></div>
@@ -54,7 +54,14 @@
 <p class="private">@icon(lock-keyhole) Deine Eingabe bleibt auf diesem Gerät.</p>
 <section id="integration">
 <div class="line"><h2>Integration</h2><div class="select">@icon(code-xml)<select id="platform" aria-label="Plattform"></select>@icon(chevron-down)</div></div>
+<div class="topics" role="group" aria-label="Integrationsthema">
+  <button data-topic="setup" aria-pressed="true">@icon(code-xml) Einbindung</button>
+  <button data-topic="style" aria-pressed="false">@icon(palette) Aussehen</button>
+  <button data-topic="keyboard" aria-pressed="false">@icon(keyboard) Tastatur</button>
+</div>
+<p id="explanation" aria-live="polite"></p>
 <div class="code"><div class="line"><span id="filename"></span><button id="snippet">@icon(copy) Code kopieren</button></div><pre><code></code></pre></div>
+<div class="code" id="extra" hidden><div class="line"><span>CSS · Ziffernreihe</span><button id="copyExtra">@icon(copy) CSS kopieren</button></div><pre><code></code></pre></div>
 <div class="fileline"><a id="file" download>@icon(file-down)<span></span></a><a href="./SingleFile.md" download>Einbindungsanleitung @icon(download)</a></div>
 </section>
 <footer><a href="https://github.com/pke/SmartIBANInput">GitHub</a> · <a href="./LICENSE.txt">MIT</a> · <a href="./IBAN-NOTICE.md">SWIFT-Register @release</a><p>Geprüft werden Format und Prüfsumme. Ob das Konto existiert, lässt sich daraus nicht ableiten.</p></footer>

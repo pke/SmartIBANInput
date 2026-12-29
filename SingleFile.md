@@ -1,5 +1,13 @@
 # Single-file integrations
 
+For web components the binding configures autocomplete, autocorrect, spellcheck,
+autocapitalize and inputmode. Style the input with `input[data-iban-status]`
+and distinguish `incomplete`, `format`, `checksum` and `valid`. To show extra
+digits during mixed input, wrap the field in `<div data-iban-digits="">`
+before mounting it. Use `[data-iban-row]:not([hidden])` to style the generated
+button group. See the [interactive guide](https://pke.fyi/SmartIBANInput/#integration)
+for examples.
+
 Enable the optional German keyboard bar with `showsSuggestions` on UIKit or SwiftUI.
 For Android View use `IbanSuggestionBar(field)` and forward editor changes to
 `render`. For the Compose field use `IbanSuggestionBar(state, onChange)`.

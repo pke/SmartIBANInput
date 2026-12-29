@@ -12,7 +12,7 @@ var Field := TSmartIBANEdit.Create(Self);
 Field.Parent := Self;`]
 export const snippets = {
   'Vanilla JS':['smartiban.js',`<input id="iban" name="iban"
-  aria-label="IBAN" autocomplete="off">
+  aria-label="IBAN">
 <script type="module">
   import { bind } from './smartiban.js'
   const field = document.querySelector('#iban')

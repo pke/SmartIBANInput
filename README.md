@@ -1,6 +1,6 @@
 # SmartIBANInput
 
-[Try the playground](https://pke.fyi/SmartIBANInput/) · [Download the beta](https://github.com/pke/SmartIBANInput/releases/tag/v0.1.0-beta.1) · [Integration guide](SingleFile.md)
+[Try the playground](https://pke.fyi/SmartIBANInput/) · [Download current components](https://pke.fyi/SmartIBANInput/SmartIBANInput.zip) · [Beta releases](https://github.com/pke/SmartIBANInput/releases) · [Integration guide](SingleFile.md)
 
 Local IBAN entry and formatting for desktop, mobile and web. The Swift engine and the registry were extracted from Keybowski. No network, storage or telemetry is used by the engines.
 
@@ -156,6 +156,15 @@ Swift editors call IBANFieldState.moveCaret(to:) for selection changes in the gr
 - **Delphi**. Copy dist/SmartIBAN.pas or keep delphi/SmartIBAN.pas with delphi/Masks.inc for modular builds. Analyze accepts UnicodeString and returns TIbanState. See delphi/TestIBAN.dpr.
 
 ## Web and React Native
+
+The [playground integration guide](https://pke.fyi/SmartIBANInput/#integration)
+shows setup, styling and keyboard examples for each platform.
+The HTML binding sets autocomplete and autocorrect to off, disables spellchecking,
+requests uppercase characters and updates inputmode as the caret moves. Browsers
+can ignore these hints. The cleanup function restores previous attributes.
+Use global CSS selectors such as `input[data-iban-status="checksum"]` to style
+invalid checksums. Keyboard guidance is exposed as `data-iban-keyboard` with
+values `alpha`, `numeric`, `alphanumeric` and `none`.
 
 Use JS modules directly or install this directory as a local dependency. Supply the corresponding framework in the host app. Native HTML validity applies even when the field is empty. Do not bypass constraint validation with novalidate or form.submit(). Use requestSubmit() for scripted submission. Dispatch an input event after programmatic changes.
 

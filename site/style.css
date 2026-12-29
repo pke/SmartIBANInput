@@ -183,7 +183,7 @@ dialog::backdrop{background:#06172175}
 }
 
 h1{word-spacing:.07em;letter-spacing:-.05em}
-#digits,#guidance{display:none}
+#digits [data-iban-row],#guidance{display:none}
 @media(max-width:740px){
   #tabs{margin:12px 10px 6px;padding:3px;gap:1px;font-size:12px}
   #tabs button,#tabs button:last-child{flex:1;flex-direction:column;gap:3px;min-height:56px}
@@ -199,7 +199,7 @@ h1{word-spacing:.07em;letter-spacing:-.05em}
 }
 @media(pointer:coarse){
   #guidance:not(:empty){display:block;color:var(--accent);font-size:13px;margin-top:7px}
-  #digits:not([hidden]){display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;margin-top:7px}
+  #digits [data-iban-row]:not([hidden]){display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;margin-top:7px}
   #digits button{background:var(--pale);height:44px;border-radius:6px;font:600 17px Jet,monospace}
   #digits button:active{background:var(--accent);color:var(--paper)}
   #clear,.icon,.primary,#themes button{min-height:44px;min-width:44px}
@@ -209,3 +209,16 @@ h1{word-spacing:.07em;letter-spacing:-.05em}
 }
 
 @media(max-width:360px){#tabs{margin-inline:6px;font-size:11px}}
+
+.topics{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;margin:19px 0 14px;width:fit-content;max-width:100%}
+.topics button{padding:0 18px;min-height:44px;color:var(--muted);border-radius:10px;font-size:14px}
+.topics button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 4px #12212b22}
+#explanation{max-width:82ch;color:var(--muted);line-height:1.65}
+#copyExtra:hover{color:#82ebcd}
+@media(max-width:600px){
+  .topics{width:100%}
+  .topics button{flex:1;padding:0 2px;gap:4px;font-size:13px}
+  .topics svg{display:none}
+  #explanation{font-size:14px}
+  #extra .line{font-size:12px}
+}
