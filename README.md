@@ -26,8 +26,10 @@ Use Node 24+, npm, zip and Python 3. Run `npm ci`, `npm run site:build` and
 With Google Chrome installed, run `node node_modules/playwright-core/cli.js install webkit`
 and `npm run site:test`. This checks desktop Chrome and mobile touch emulation
 in Chrome and WebKit, including all country examples on desktop.
-To release, select GitHub Actions as the Pages source and manually dispatch
-the Publish IBAN Playground workflow. A push alone does not publish the demo.
+Every push to `main` triggers the Publish IBAN Playground workflow.
+The workflow runs the web and browser tests before deploying to
+[GitHub Pages](https://pke.fyi/SmartIBANInput/). It can also be triggered
+manually on `main`.
 
 ## Copy a single file
 
