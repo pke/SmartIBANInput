@@ -1,0 +1,31 @@
+name: Cross-browser playground tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'js/**'
+      - 'scripts/**'
+      - 'swift/iban-registry.json'
+      - 'package*.json'
+      - '.github/workflows/webkit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: webkit-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: node node_modules/playwright-core/cli.js install --with-deps webkit
+      - run: npm run site:test

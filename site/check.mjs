@@ -93,7 +93,8 @@ try {
   }
   assert.deepEqual(failures,[])
   console.log('All country examples and viewports passed')
-  for(const name of ['Pixel 7','iPhone 13 Pro']){
+  const profiles=process.argv.includes('--chrome-only') ? ['Pixel 7'] : ['Pixel 7','iPhone 13 Pro']
+  for(const name of profiles){
     const engine=name.startsWith('iPhone') ? await webkit.launch({executablePath:process.env.WEBKIT_PATH}) : browser
     try {
       const mobile=await engine.newPage({...devices[name],locale:'de-DE'})

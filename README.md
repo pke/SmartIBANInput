@@ -27,9 +27,9 @@ With Google Chrome installed, run `node node_modules/playwright-core/cli.js inst
 and `npm run site:test`. This checks desktop Chrome and mobile touch emulation
 in Chrome and WebKit, including all country examples on desktop.
 Every push to `main` triggers the Publish IBAN Playground workflow.
-The workflow runs the web and browser tests before deploying to
+The workflow runs the web tests and Chrome desktop and mobile checks before deploying to
 [GitHub Pages](https://pke.fyi/SmartIBANInput/). It can also be triggered
-manually on `main`.
+manually on `main`. A separate cross-browser workflow includes WebKit on changes to the playground and web components.
 
 ## Copy a single file
 

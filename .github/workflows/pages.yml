@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,8 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: node node_modules/playwright-core/cli.js install --with-deps webkit
-      - run: npm run site:test
+      - run: npm run site:test -- --chrome-only
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/pages
