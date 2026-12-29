@@ -230,6 +230,32 @@ export function nativeEdit(state, text, before) {
 // Generated from dom.ts
 
 
+function createDigitRow(input) {
+    const doc = input.ownerDocument;
+    const row = doc.createElement('div');
+    row.setAttribute('data-iban-row', '');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Ziffern');
+    for (const digit of '1234567890') {
+        const button = doc.createElement('button');
+        button.type = 'button';
+        button.textContent = digit;
+        button.onpointerdown = event => event.preventDefault();
+        button.onclick = () => {
+            if (row.hidden || input.matches(':disabled') || input.readOnly)
+                return;
+            input.focus({ preventScroll: true });
+            const Input = doc.defaultView.InputEvent;
+            const data = { inputType: 'insertText', data: digit, bubbles: true };
+            if (!input.dispatchEvent(new Input('beforeinput', { ...data, cancelable: true })))
+                return;
+            input.setRangeText(digit, input.selectionStart, input.selectionEnd, 'end');
+            input.dispatchEvent(new Input('input', data));
+        };
+        row.append(button);
+    }
+    return row;
+}
 export function bind(input, onState = () => { }) {
     const hint = input.ownerDocument.createElement('span');
     hint.setAttribute('role', 'status');
@@ -240,12 +266,22 @@ export function bind(input, onState = () => { }) {
     if (input.hasAttribute('form'))
         compact.setAttribute('form', input.getAttribute('form'));
     input.after(hint, compact);
+    const row = input.closest('[data-iban-digits]') ? createDigitRow(input) : null;
+    if (row)
+        compact.after(row);
     const form = input.form;
-    const attributes = ['inputmode', 'aria-invalid', 'autocapitalize', 'spellcheck', 'name']
+    const defaults = { autocomplete: 'off', autocorrect: 'off', autocapitalize: 'characters', spellcheck: 'false' };
+    const attributes = [...Object.keys(defaults), 'inputmode', 'aria-invalid', 'name', 'data-iban-status', 'data-iban-keyboard']
         .map(name => [name, input.getAttribute(name)]);
     input.removeAttribute('name');
-    input.autocapitalize = 'characters';
-    input.spellcheck = false;
+    for (const [key, value] of Object.entries(defaults))
+        input.setAttribute(key, value);
+    function applyKeyboard(state) {
+        input.inputMode = state.keyboard === 'numeric' ? 'numeric' : 'text';
+        input.dataset.ibanKeyboard = state.keyboard ?? 'none';
+        if (row)
+            row.hidden = state.keyboard !== 'alphanumeric';
+    }
     let previous = analyze(''), active = true;
     let before;
     const selection = () => ({ start: input.selectionStart ?? input.value.length,
@@ -261,7 +297,8 @@ export function bind(input, onState = () => { }) {
         previous = state;
         compact.value = state.value;
         compact.disabled = input.disabled;
-        input.inputMode = state.keyboard === 'numeric' ? 'numeric' : 'text';
+        applyKeyboard(state);
+        input.dataset.ibanStatus = state.status;
         const error = state.status === 'checksum';
         input.setCustomValidity(state.valid ? '' : error ? 'Die Prüfsumme stimmt nicht.' : 'Bitte die IBAN vervollständigen.');
         input.setAttribute('aria-invalid', String(error));
@@ -276,7 +313,7 @@ export function bind(input, onState = () => { }) {
         if (state.allowed === previous.allowed && state.keyboard === previous.keyboard)
             return;
         previous = state;
-        input.inputMode = state.keyboard === 'numeric' ? 'numeric' : 'text';
+        applyKeyboard(state);
         onState(state);
     };
     const movement = ['selectionchange', 'select', 'click', 'keyup', 'focus'];
@@ -304,6 +341,7 @@ export function bind(input, onState = () => { }) {
         form?.removeEventListener('reset', reset);
         hint.remove();
         compact.remove();
+        row?.remove();
         input.value = previous.value;
         input.setCustomValidity('');
         for (const [name, value] of attributes) {

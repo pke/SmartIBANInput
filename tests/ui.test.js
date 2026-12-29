@@ -17,8 +17,51 @@ function form() {
   document.body.append(f)
   return f
 }
+const defaults = {autocomplete:'off', autocorrect:'off', autocapitalize:'characters', spellcheck:'false'}
+function checkDefaults(input) {
+  for (const [attr,value] of Object.entries(defaults)) assert.equal(input.getAttribute(attr),value,attr)
+}
+test('binding overrides HTML defaults and restores the exact original attributes',()=>{
+  for(const attrs of ['', 'autocomplete="on" autocorrect="on" autocapitalize="words" spellcheck="true" inputmode="email" data-iban-status="external"']){
+    const f=form()
+    f.innerHTML='<input name="iban" '+attrs+'>'
+    const input=f.firstChild
+    const original=()=>Object.fromEntries(Array.from(input.attributes,a=>[a.name,a.value]))
+    const saved=original()
+    const stop=bind(input)
+    checkDefaults(input)
+    enter(input,'FR142004101005')
+    assert.equal(input.dataset.ibanKeyboard,'alphanumeric')
+    assert.equal(input.dataset.ibanStatus,'incomplete')
+    stop()
+    assert.deepEqual(original(),saved)
+  }
+})
+test('optional digit row follows the caret, respects readonly and cleans up',()=>{
+  const f=form()
+  f.innerHTML='<div data-iban-digits><input name="iban"></div>'
+  const input=f.querySelector('input')
+  const stop=bind(input)
+  const row=f.querySelector('[data-iban-row]')
+  assert.ok(row.hidden)
+  enter(input,'FR142004101005')
+  assert.equal(row.hidden,false)
+  assert.equal(row.textContent,'1234567890')
+  input.readOnly=true
+  row.lastChild.click()
+  assert.equal(input.value,'FR14 2004 1010 05')
+  input.readOnly=false
+  row.lastChild.click()
+  assert.equal(input.value,'FR14 2004 1010 050')
+  input.setSelectionRange(2,2)
+  input.dispatchEvent(new Event('selectionchange'))
+  assert.ok(row.hidden)
+  stop()
+  assert.equal(f.querySelector('[data-iban-row]'),null)
+})
 function exercise(f) {
   const input=f.querySelector('input')
+  checkDefaults(input)
   assert.equal(f.checkValidity(),false)
   enter(input,'d')
   assert.equal(input.value,'D')
@@ -32,6 +75,7 @@ function exercise(f) {
   assert.equal(input.inputMode,'numeric')
   enter(input,valid.slice(0,-1)+'1')
   assert.equal(f.checkValidity(),false)
+  assert.equal(input.dataset.ibanStatus,'checksum')
   assert.equal(input.getAttribute('aria-invalid'),'true')
   enter(input,'de89 3704 0044 0532 0130 00')
   assert.equal(f.checkValidity(),true)
@@ -193,6 +237,8 @@ test('moving a selection alone switches keyboards without moving the caret',()=>
     input.setSelectionRange(start,end)
     input.dispatchEvent(new Event('selectionchange'))
     assert.equal(input.inputMode,mode)
+    assert.equal(input.dataset.ibanKeyboard,mode==='text'?'alpha':'numeric')
+    assert.equal(input.dataset.ibanStatus,'valid')
     assert.equal(seen.at(-1).keyboard,mode==='text'?'alpha':'numeric')
     assert.ok(seen.at(-1).valid && f.checkValidity())
     assert.deepEqual([input.selectionStart,input.selectionEnd],[start,end])

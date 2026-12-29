@@ -18,7 +18,7 @@ export function IbanInput({onState, defaultValue='', onSelectionChange, ...props
     if (result.state !== state) onState?.(result.state)
   }
   return h(View,null,
-    h(TextInput,{accessibilityLabel:'IBAN', ...props, value:state.formatted, selection, autoCorrect:false,
+    h(TextInput,{accessibilityLabel:'IBAN', ...props, value:state.formatted, selection, autoComplete:'off', autoCorrect:false, spellCheck:false,
       autoCapitalize:'characters', inputMode:state.keyboard === 'numeric' ? 'numeric' : 'text',
       onSelectionChange:event => {
         const range = event.nativeEvent.selection
