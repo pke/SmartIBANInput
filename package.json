@@ -1,0 +1,48 @@
+{
+  "name": "smart-iban-input",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build:angular": "tsc --experimentalDecorators --strict --skipLibCheck --target ES2022 --module nodenext --noEmit js/angular.ts",
+    "pretest": "npm run generate && npm run build:angular",
+    "generate": "node scripts/generate.js && node scripts/distribute.js",
+    "test:dist": "sh tests/distribution/run.sh",
+    "archive:dist": "npm run test:dist && node scripts/archive-single.js",
+    "site:build": "npm run generate && node site/build.mjs",
+    "site:test": "npm run site:build && node site/check.mjs",
+    "site:serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory build/pages"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^20",
+    "@angular/core": "^20",
+    "@angular/forms": "^20",
+    "@angular/platform-browser": "^20",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@types/react": "^19.3.4",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26",
+    "lucide-static": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-native": "^0.89.1",
+    "react-native-web": "^0.21",
+    "rxjs": "^7",
+    "simple-icons": "^16.42.0",
+    "typescript": "~5.9.0",
+    "vue": "^3"
+  },
+  "exports": {
+    ".": "./js/core.js",
+    "./dom": "./js/dom.js",
+    "./react": "./js/react.js",
+    "./react-native": "./js/react-native.js",
+    "./vue": "./js/vue.js",
+    "./element": "./js/element.js",
+    "./angular": "./js/angular.js"
+  }
+}
