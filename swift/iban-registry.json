@@ -1,0 +1,549 @@
+{
+  "registry": {
+    "authority": "SWIFT",
+    "release": 103,
+    "published": "2026-09-17",
+    "retrieved": "2026-11-06",
+    "sourceURL": "https://www.swift.com/swift-resource/11971/download",
+    "registryPageURL": "https://www.swift.com/standards/data-standards/iban-international-bank-account-number",
+    "sourceLastModified": "2026-09-17T16:03:17Z",
+    "sourceSHA256": "ad13d9595a991790ad1a5a1363d574a43357c710e3bce2170f95c9bef8932df0",
+    "countryCount": 89
+  },
+  "countries": [
+    {
+      "countryCode": "AD",
+      "ibanLength": 24,
+      "bbanStructure": "4!n4!n12!c",
+      "example": "AD1200012030200359100100"
+    },
+    {
+      "countryCode": "AE",
+      "ibanLength": 23,
+      "bbanStructure": "3!n16!n",
+      "example": "AE070331234567890123456"
+    },
+    {
+      "countryCode": "AL",
+      "ibanLength": 28,
+      "bbanStructure": "8!n16!c",
+      "example": "AL47212110090000000235698741"
+    },
+    {
+      "countryCode": "AT",
+      "ibanLength": 20,
+      "bbanStructure": "5!n11!n",
+      "example": "AT611904300234573201"
+    },
+    {
+      "countryCode": "AZ",
+      "ibanLength": 28,
+      "bbanStructure": "4!a20!c",
+      "example": "AZ21NABZ00000000137010001944"
+    },
+    {
+      "countryCode": "BA",
+      "ibanLength": 20,
+      "bbanStructure": "3!n3!n8!n2!n",
+      "example": "BA391290079401028494"
+    },
+    {
+      "countryCode": "BE",
+      "ibanLength": 16,
+      "bbanStructure": "3!n7!n2!n",
+      "example": "BE68539007547034"
+    },
+    {
+      "countryCode": "BG",
+      "ibanLength": 22,
+      "bbanStructure": "4!a4!n2!n8!c",
+      "example": "BG80BNBG96611020345678"
+    },
+    {
+      "countryCode": "BH",
+      "ibanLength": 22,
+      "bbanStructure": "4!a14!c",
+      "example": "BH67BMAG00001299123456"
+    },
+    {
+      "countryCode": "BI",
+      "ibanLength": 27,
+      "bbanStructure": "5!n5!n11!n2!n",
+      "example": "BI4210000100010000332045181"
+    },
+    {
+      "countryCode": "BR",
+      "ibanLength": 29,
+      "bbanStructure": "8!c5!n10!n1!c1!c",
+      "example": "BR6699999A03000010009795493C1"
+    },
+    {
+      "countryCode": "BY",
+      "ibanLength": 28,
+      "bbanStructure": "4!c4!n16!c",
+      "example": "BY13NBRB3600900000002Z00AB00"
+    },
+    {
+      "countryCode": "CH",
+      "ibanLength": 21,
+      "bbanStructure": "5!n12!c",
+      "example": "CH9300762011623852957"
+    },
+    {
+      "countryCode": "CR",
+      "ibanLength": 22,
+      "bbanStructure": "4!n14!n",
+      "example": "CR05015202001026284066"
+    },
+    {
+      "countryCode": "CY",
+      "ibanLength": 28,
+      "bbanStructure": "3!n5!n16!c",
+      "example": "CY17002001280000001200527600"
+    },
+    {
+      "countryCode": "CZ",
+      "ibanLength": 24,
+      "bbanStructure": "4!n16!n",
+      "example": "CZ6508000000192000145399"
+    },
+    {
+      "countryCode": "DE",
+      "ibanLength": 22,
+      "bbanStructure": "8!n10!n",
+      "example": "DE89370400440532013000"
+    },
+    {
+      "countryCode": "DJ",
+      "ibanLength": 27,
+      "bbanStructure": "5!n5!n11!n2!n",
+      "example": "DJ2100010000000154000100186"
+    },
+    {
+      "countryCode": "DK",
+      "ibanLength": 18,
+      "bbanStructure": "4!n9!n1!n",
+      "example": "DK5000400440116243"
+    },
+    {
+      "countryCode": "DO",
+      "ibanLength": 28,
+      "bbanStructure": "4!c20!n",
+      "example": "DO28BAGR00000001212453611324"
+    },
+    {
+      "countryCode": "EE",
+      "ibanLength": 20,
+      "bbanStructure": "2!n14!n",
+      "example": "EE382200221020145685"
+    },
+    {
+      "countryCode": "EG",
+      "ibanLength": 29,
+      "bbanStructure": "4!n4!n17!n",
+      "example": "EG380019000500000000263180002"
+    },
+    {
+      "countryCode": "ES",
+      "ibanLength": 24,
+      "bbanStructure": "4!n4!n1!n1!n10!n",
+      "example": "ES9121000418450200051332"
+    },
+    {
+      "countryCode": "FI",
+      "ibanLength": 18,
+      "bbanStructure": "3!n11!n",
+      "example": "FI2112345600000785"
+    },
+    {
+      "countryCode": "FK",
+      "ibanLength": 18,
+      "bbanStructure": "2!a12!n",
+      "example": "FK88SC123456789012"
+    },
+    {
+      "countryCode": "FO",
+      "ibanLength": 18,
+      "bbanStructure": "4!n9!n1!n",
+      "example": "FO6264600001631634"
+    },
+    {
+      "countryCode": "FR",
+      "ibanLength": 27,
+      "bbanStructure": "5!n5!n11!c2!n",
+      "example": "FR1420041010050500013M02606"
+    },
+    {
+      "countryCode": "GB",
+      "ibanLength": 22,
+      "bbanStructure": "4!a6!n8!n",
+      "example": "GB29NWBK60161331926819"
+    },
+    {
+      "countryCode": "GE",
+      "ibanLength": 22,
+      "bbanStructure": "2!a16!n",
+      "example": "GE29NB0000000101904917"
+    },
+    {
+      "countryCode": "GI",
+      "ibanLength": 23,
+      "bbanStructure": "4!a15!c",
+      "example": "GI75NWBK000000007099453"
+    },
+    {
+      "countryCode": "GL",
+      "ibanLength": 18,
+      "bbanStructure": "4!n9!n1!n",
+      "example": "GL8964710001000206"
+    },
+    {
+      "countryCode": "GR",
+      "ibanLength": 27,
+      "bbanStructure": "3!n4!n16!c",
+      "example": "GR1601101250000000012300695"
+    },
+    {
+      "countryCode": "GT",
+      "ibanLength": 28,
+      "bbanStructure": "4!c20!c",
+      "example": "GT82TRAJ01020000001210029690"
+    },
+    {
+      "countryCode": "HN",
+      "ibanLength": 28,
+      "bbanStructure": "4!a20!n",
+      "example": "HN88CABF00000000000250005469"
+    },
+    {
+      "countryCode": "HR",
+      "ibanLength": 21,
+      "bbanStructure": "7!n10!n",
+      "example": "HR1210010051863000160"
+    },
+    {
+      "countryCode": "HU",
+      "ibanLength": 28,
+      "bbanStructure": "3!n4!n1!n15!n1!n",
+      "example": "HU42117730161111101800000000"
+    },
+    {
+      "countryCode": "IE",
+      "ibanLength": 22,
+      "bbanStructure": "4!a6!n8!n",
+      "example": "IE29AIBK93115212345678"
+    },
+    {
+      "countryCode": "IL",
+      "ibanLength": 23,
+      "bbanStructure": "3!n3!n13!n",
+      "example": "IL620108000000099999999"
+    },
+    {
+      "countryCode": "IQ",
+      "ibanLength": 23,
+      "bbanStructure": "4!a3!n12!n",
+      "example": "IQ98NBIQ850123456789012"
+    },
+    {
+      "countryCode": "IS",
+      "ibanLength": 26,
+      "bbanStructure": "4!n2!n6!n10!n",
+      "example": "IS140159260076545510730339"
+    },
+    {
+      "countryCode": "IT",
+      "ibanLength": 27,
+      "bbanStructure": "1!a5!n5!n12!c",
+      "example": "IT60X0542811101000000123456"
+    },
+    {
+      "countryCode": "JO",
+      "ibanLength": 30,
+      "bbanStructure": "4!a4!n18!c",
+      "example": "JO94CBJO0010000000000131000302"
+    },
+    {
+      "countryCode": "KW",
+      "ibanLength": 30,
+      "bbanStructure": "4!a22!c",
+      "example": "KW81CBKU0000000000001234560101"
+    },
+    {
+      "countryCode": "KZ",
+      "ibanLength": 20,
+      "bbanStructure": "3!n13!c",
+      "example": "KZ86125KZT5004100100"
+    },
+    {
+      "countryCode": "LB",
+      "ibanLength": 28,
+      "bbanStructure": "4!n20!c",
+      "example": "LB62099900000001001901229114"
+    },
+    {
+      "countryCode": "LC",
+      "ibanLength": 32,
+      "bbanStructure": "4!a24!c",
+      "example": "LC55HEMM000100010012001200023015"
+    },
+    {
+      "countryCode": "LI",
+      "ibanLength": 21,
+      "bbanStructure": "5!n12!c",
+      "example": "LI21088100002324013AA"
+    },
+    {
+      "countryCode": "LT",
+      "ibanLength": 20,
+      "bbanStructure": "5!n11!n",
+      "example": "LT121000011101001000"
+    },
+    {
+      "countryCode": "LU",
+      "ibanLength": 20,
+      "bbanStructure": "3!n13!c",
+      "example": "LU280019400644750000"
+    },
+    {
+      "countryCode": "LV",
+      "ibanLength": 21,
+      "bbanStructure": "4!a13!c",
+      "example": "LV80BANK0000435195001"
+    },
+    {
+      "countryCode": "LY",
+      "ibanLength": 25,
+      "bbanStructure": "3!n3!n15!n",
+      "example": "LY83002048000020100120361"
+    },
+    {
+      "countryCode": "MC",
+      "ibanLength": 27,
+      "bbanStructure": "5!n5!n11!c2!n",
+      "example": "MC5811222000010123456789030"
+    },
+    {
+      "countryCode": "MD",
+      "ibanLength": 24,
+      "bbanStructure": "2!c18!c",
+      "example": "MD24AG000225100013104168"
+    },
+    {
+      "countryCode": "ME",
+      "ibanLength": 22,
+      "bbanStructure": "3!n13!n2!n",
+      "example": "ME25505000012345678951"
+    },
+    {
+      "countryCode": "MK",
+      "ibanLength": 19,
+      "bbanStructure": "3!n10!c2!n",
+      "example": "MK07250120000058984"
+    },
+    {
+      "countryCode": "MN",
+      "ibanLength": 20,
+      "bbanStructure": "4!n12!n",
+      "example": "MN121234123456789123"
+    },
+    {
+      "countryCode": "MR",
+      "ibanLength": 27,
+      "bbanStructure": "5!n5!n11!n2!n",
+      "example": "MR1300020001010000123456753"
+    },
+    {
+      "countryCode": "MT",
+      "ibanLength": 31,
+      "bbanStructure": "4!a5!n18!c",
+      "example": "MT84MALT011000012345MTLCAST001S"
+    },
+    {
+      "countryCode": "MU",
+      "ibanLength": 30,
+      "bbanStructure": "4!a2!n2!n12!n3!n3!a",
+      "example": "MU17BOMM0101101030300200000MUR"
+    },
+    {
+      "countryCode": "NI",
+      "ibanLength": 28,
+      "bbanStructure": "4!a20!n",
+      "example": "NI45BAPR00000013000003558124"
+    },
+    {
+      "countryCode": "NL",
+      "ibanLength": 18,
+      "bbanStructure": "4!a10!n",
+      "example": "NL91ABNA0417164300"
+    },
+    {
+      "countryCode": "NO",
+      "ibanLength": 15,
+      "bbanStructure": "4!n6!n1!n",
+      "example": "NO9386011117947"
+    },
+    {
+      "countryCode": "OM",
+      "ibanLength": 23,
+      "bbanStructure": "3!n16!c",
+      "example": "OM810180000001299123456"
+    },
+    {
+      "countryCode": "PK",
+      "ibanLength": 24,
+      "bbanStructure": "4!a16!c",
+      "example": "PK36SCBL0000001123456702"
+    },
+    {
+      "countryCode": "PL",
+      "ibanLength": 28,
+      "bbanStructure": "8!n16!n",
+      "example": "PL61109010140000071219812874"
+    },
+    {
+      "countryCode": "PS",
+      "ibanLength": 29,
+      "bbanStructure": "4!a21!c",
+      "example": "PS92PALS000000000400123456702"
+    },
+    {
+      "countryCode": "PT",
+      "ibanLength": 25,
+      "bbanStructure": "4!n4!n11!n2!n",
+      "example": "PT50000201231234567890154"
+    },
+    {
+      "countryCode": "QA",
+      "ibanLength": 29,
+      "bbanStructure": "4!a21!c",
+      "example": "QA58DOHB00001234567890ABCDEFG"
+    },
+    {
+      "countryCode": "RO",
+      "ibanLength": 24,
+      "bbanStructure": "4!a16!c",
+      "example": "RO49AAAA1B31007593840000"
+    },
+    {
+      "countryCode": "RS",
+      "ibanLength": 22,
+      "bbanStructure": "3!n13!n2!n",
+      "example": "RS35260005601001611379"
+    },
+    {
+      "countryCode": "RU",
+      "ibanLength": 33,
+      "bbanStructure": "9!n5!n15!c",
+      "example": "RU0304452522540817810538091310419"
+    },
+    {
+      "countryCode": "SA",
+      "ibanLength": 24,
+      "bbanStructure": "2!n18!c",
+      "example": "SA0380000000608010167519"
+    },
+    {
+      "countryCode": "SC",
+      "ibanLength": 31,
+      "bbanStructure": "4!a2!n2!n16!n3!a",
+      "example": "SC18SSCB11010000000000001497USD"
+    },
+    {
+      "countryCode": "SD",
+      "ibanLength": 18,
+      "bbanStructure": "2!n12!n",
+      "example": "SD2129010501234001"
+    },
+    {
+      "countryCode": "SE",
+      "ibanLength": 24,
+      "bbanStructure": "3!n16!n1!n",
+      "example": "SE4550000000058398257466"
+    },
+    {
+      "countryCode": "SI",
+      "ibanLength": 19,
+      "bbanStructure": "5!n8!n2!n",
+      "example": "SI56263300012039086"
+    },
+    {
+      "countryCode": "SK",
+      "ibanLength": 24,
+      "bbanStructure": "4!n6!n10!n",
+      "example": "SK3112000000198742637541"
+    },
+    {
+      "countryCode": "SM",
+      "ibanLength": 27,
+      "bbanStructure": "1!a5!n5!n12!c",
+      "example": "SM86U0322509800000000270100"
+    },
+    {
+      "countryCode": "SO",
+      "ibanLength": 23,
+      "bbanStructure": "4!n3!n12!n",
+      "example": "SO211000001001000100141"
+    },
+    {
+      "countryCode": "ST",
+      "ibanLength": 25,
+      "bbanStructure": "4!n4!n11!n2!n",
+      "example": "ST23000100010051845310146"
+    },
+    {
+      "countryCode": "SV",
+      "ibanLength": 28,
+      "bbanStructure": "4!a20!n",
+      "example": "SV62CENR00000000000000700025"
+    },
+    {
+      "countryCode": "TL",
+      "ibanLength": 23,
+      "bbanStructure": "3!n14!n2!n",
+      "example": "TL380080012345678910157"
+    },
+    {
+      "countryCode": "TN",
+      "ibanLength": 24,
+      "bbanStructure": "2!n3!n13!n2!n",
+      "example": "TN5910006035183598478831"
+    },
+    {
+      "countryCode": "TR",
+      "ibanLength": 26,
+      "bbanStructure": "5!n1!n16!c",
+      "example": "TR330006100519786457841326"
+    },
+    {
+      "countryCode": "UA",
+      "ibanLength": 29,
+      "bbanStructure": "6!n19!c",
+      "example": "UA213223130000026007233566001"
+    },
+    {
+      "countryCode": "VA",
+      "ibanLength": 22,
+      "bbanStructure": "3!n15!n",
+      "example": "VA59001123000012345678"
+    },
+    {
+      "countryCode": "VG",
+      "ibanLength": 24,
+      "bbanStructure": "4!a16!n",
+      "example": "VG96VPVG0000012345678901"
+    },
+    {
+      "countryCode": "XK",
+      "ibanLength": 20,
+      "bbanStructure": "4!n10!n2!n",
+      "example": "XK051212012345678906"
+    },
+    {
+      "countryCode": "YE",
+      "ibanLength": 30,
+      "bbanStructure": "4!a4!n18!c",
+      "example": "YE15CBYE0001018861234567891234"
+    }
+  ]
+}
