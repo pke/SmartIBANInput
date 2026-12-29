@@ -1,0 +1,33 @@
+import Testing
+import SmartIBANInput
+
+@Test func nativeEditing() {
+    var field = IBANEditor()
+    #expect(field.section == .countryCode)
+    #expect(IBANContext.guidance(for: "GB")?.section == .checkDigits)
+    #expect(IBANContext.guidance(for: "GB82 WEST 1234", caret: 7)?.section == .bankIdentifier)
+    #expect(IBANContext.guidance(for: "DE8937040044")?.section == .nationalAccount)
+    #expect((field.edit(0..<0, inserting: "g")) == true)
+    #expect(field.countries == ["GB", "GE", "GI", "GL", "GR", "GT"])
+    field.select(0)
+    #expect(field.countries.isEmpty)
+    field.select(1)
+    #expect((!field.edit(1..<1, inserting: "1")) == true)
+    #expect((field.edit(1..<1, inserting: "b82 west 1234 5698 7654 32")) == true)
+    #expect(field.status == .valid)
+    #expect(field.section == .complete)
+    field.select(14)
+    #expect(field.section == .nationalAccount)
+    #expect(field.keyboard == .numeric)
+    field.select(6)
+    #expect(field.section == .bankIdentifier)
+    #expect(field.keyboard == .alphabetic)
+    #expect((field.edit(5..<6, inserting: "")) == true)
+    #expect(field.caret == 5 && field.status != .valid)
+    #expect((!field.edit(5..<5, inserting: "2")) == true)
+    #expect((field.edit(5..<5, inserting: "e")) == true)
+    #expect(field.caret == 6 && field.status == .valid)
+    #expect(field.grouped == "GB82 WEST 1234 5698 7654 32")
+    #expect((field.edit(21..<22, inserting: "3")) == true)
+    #expect(field.status == .invalid)
+}
