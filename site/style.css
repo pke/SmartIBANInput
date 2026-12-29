@@ -40,10 +40,13 @@ h1{font-size:clamp(38px,5vw,66px);font-weight:800;letter-spacing:-.059em;line-he
 .intro p{color:var(--muted);font-size:18px;margin:15px auto 0;font-weight:500}
 .card,dialog,#themes{background:var(--paper);border-radius:20px;border:1px solid var(--line);color:var(--ink)}
 .play{box-shadow:var(--shadow);overflow:hidden}
-#tabs{display:flex;gap:32px;padding:0 32px;border-bottom:1px solid var(--line);overflow:auto}
-#tabs button{min-height:67px;border-bottom:3px solid transparent;margin-top:3px;white-space:nowrap;flex:none;color:var(--muted);padding:0 4px}
-#tabs button:focus-visible{outline-offset:-4px}
-#tabs [aria-pressed=true],#tabs button:hover{border-color:var(--accent);color:var(--accent)}
+#tabs{display:flex;padding:4px;gap:3px;margin:20px 28px 0;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+#tabs button{min-height:46px;flex:1;color:var(--muted);border:1px solid transparent;border-radius:10px;white-space:nowrap}
+#tabs button:last-child{flex:1.32}
+#tabs button:focus-visible{outline-offset:-3px}
+#tabs button:hover{color:var(--accent)}
+#tabs [aria-pressed=true]{color:var(--accent);background:var(--paper);border-color:var(--line);box-shadow:0 2px 5px #13252b18}
+#tabs .short{display:none}
 #tabs img,#tabs svg{height:20px;width:20px}
 #tabs img[src="javascript.svg"]{background:#151618;border-radius:3px}
 #tabs svg{color:#9761d7}
@@ -114,7 +117,7 @@ dialog::backdrop{background:#06172175}
 #toast:not(:empty){position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:10px;box-shadow:var(--shadow)}
 @media(max-width:1000px){
   form,aside{padding:25px 22px}
-  #tabs{gap:20px;padding:0 18px}
+  #tabs{margin:16px 18px 0;font-size:14px}
   .split{grid-template-columns:1.6fr 1fr}
   .links{gap:15px}
   .examples button{padding:0 9px}
@@ -125,7 +128,7 @@ dialog::backdrop{background:#06172175}
   aside{border:0;border-top:1px solid var(--line)}
   .intro{padding:40px 0 30px}
   .intro p{max-width:80%;font-size:16px}
-  #tabs button{min-height:56px}
+  #tabs button:last-child{flex:1.6}
   dl div{min-height:45px}
   #iban{font-size:22px;height:62px}
   .examples button,#suggest button{min-height:44px}
@@ -142,8 +145,6 @@ dialog::backdrop{background:#06172175}
   .primary svg{width:15px}
   .intro{padding:31px 0 24px}
   .intro p{max-width:330px;font-size:15px;margin-top:10px}
-  #tabs{gap:15px;padding:0 14px}
-  #tabs button{font-size:14px;min-height:50px}
   .card{border-radius:16px}
   form,aside{padding:15px}
   form{padding-top:7px}
@@ -182,13 +183,13 @@ dialog::backdrop{background:#06172175}
 }
 
 h1{word-spacing:.07em;letter-spacing:-.05em}
-.mobile-tab,#digits,#guidance{display:none}
+#digits,#guidance{display:none}
 @media(max-width:740px){
-  #tabs{display:none}
-  .mobile-tab{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 15px}
-  .mobile-tab label{font-size:14px;color:var(--muted)}
-  .mobile-tab select{width:179px;font-size:16px;padding-left:12px}
-  .mobile-tab .select{background:var(--bg)}
+  #tabs{margin:12px 10px 6px;padding:3px;gap:1px;font-size:12px}
+  #tabs button,#tabs button:last-child{flex:1;flex-direction:column;gap:3px;min-height:56px}
+  #tabs .short{display:inline}
+  #tabs .full{display:none}
+  #tabs img,#tabs svg{width:19px;height:19px}
   .intro p{max-width:310px}
   .intro{padding:25px 0}
   select{font-size:16px}
@@ -206,3 +207,5 @@ h1{word-spacing:.07em;letter-spacing:-.05em}
   #suggest button{white-space:nowrap;flex:none}
   #suggest:not(:empty){margin-top:6px}
 }
+
+@media(max-width:360px){#tabs{margin-inline:6px;font-size:11px}}

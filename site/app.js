@@ -97,19 +97,10 @@ async function switchTo(name){
     dispose=destroy
     active=host.dataset.active=name
     for(const tab of document.querySelectorAll('#tabs button')) tab.ariaPressed=String(tab.dataset.name===name)
-    $('#framework').value=name
     platform.value=name
     showSnippet()
   }catch(err){console.error(err);message('Komponente konnte nicht geladen werden.')}
   finally {host.ariaBusy='false'}
-}
-const framework=$('#framework')
-for (const name of Object.keys(adapters)) framework.add(new Option(name,name))
-framework.onchange=async()=>{
-  framework.disabled=true
-  await switchTo(framework.value)
-  framework.value=active
-  framework.disabled=false
 }
 for (const digit of '1234567890'){
   const button=document.createElement('button')

@@ -123,8 +123,10 @@ try {
       await tapAt(13)
       assert.equal(await field.getAttribute('inputmode'),'numeric')
       for(const framework of ['Angular','Vue','React','Web Component','Vanilla JS']){
-        await mobile.selectOption('#framework',framework)
+        const tab=mobile.locator('#tabs button[data-name="'+framework+'"]')
+        await tab.tap()
         await mobile.waitForFunction(name=>document.querySelector('#mount').dataset.active===name,framework)
+        assert.equal(await tab.getAttribute('aria-pressed'),'true')
         await mobile.tap('#clear')
         await field.pressSequentially('g')
         await mobile.locator('#suggest button').first().tap()
@@ -151,6 +153,10 @@ try {
       console.log(name,'touch tests OK')
       await mobile.setViewportSize({width:320,height:568})
       assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      assert.equal(await mobile.locator('#tabs button:visible').count(),5)
+      assert.equal(await mobile.locator('#framework').count(),0)
+      assert.ok(await mobile.locator('#tabs').evaluate(el=>el.scrollWidth<=el.clientWidth &&
+        [...el.children].every(b=>b.clientWidth>=44 && b.clientHeight>=44 && b.scrollWidth<=b.clientWidth)))
       await mobile.close()
     } finally {if(engine!==browser) await engine.close()}
   }

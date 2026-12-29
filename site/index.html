@@ -23,16 +23,12 @@
 <section class="intro"><h1>IBAN <span>Playground</span></h1>
 <p>Teste Formatierung, Tastaturwechsel und Prüfsumme direkt im Browser.</p></section>
 <section class="play card" aria-label="Interaktive Demo">
-<div id="tabs" aria-label="Framework wählen">
-<button data-name="Vanilla JS" aria-pressed="true"><img src="javascript.svg" alt="">Vanilla JS</button>
+<div id="tabs" role="group" aria-label="Framework wählen">
+<button data-name="Vanilla JS" aria-label="Vanilla JS" title="Vanilla JS" aria-pressed="true"><img src="javascript.svg" alt=""><span class="full">Vanilla JS</span><span class="short">JS</span></button>
 <button data-name="React"><img src="react.svg" alt="">React</button>
 <button data-name="Vue"><img src="vuedotjs.svg" alt="">Vue</button>
 <button data-name="Angular"><img src="angular.svg" alt="">Angular</button>
-<button data-name="Web Component">@icon(blocks) Web Component</button>
-</div>
-<div class="mobile-tab">
-  <label for="framework">Framework</label>
-  <div class="select"><select id="framework"></select>@icon(chevron-down)</div>
+<button data-name="Web Component" aria-label="Web Component" title="Web Component">@icon(blocks)<span class="full">Web Component</span><span class="short">WC</span></button>
 </div>
 <div class="split">
 <form id="editor" autocomplete="off">
