@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IBAN-Eingabe mit 89 Länderformaten in fünf Web-Frameworks testen und als Einzeldatei einbinden.">
+<title>IBAN Playground · SmartIBANInput</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="#demo"><img src="mark.svg" width="36" height="36" alt="">SmartIBAN<span>Input</span></a>
+  <div class="links"><a href="#demo">Playground</a><button id="browse">Länder</button><a href="#integration">Integration</a></div>
+  <div class="actions"><button class="icon" id="theme" popovertarget="themes" aria-label="Darstellung">@icon(monitor)</button>
+  <div id="themes" popover><button data-mode="system">@icon(monitor) System</button><button data-mode="light">@icon(sun) Hell</button><button data-mode="dark">@icon(moon) Dunkel</button></div>
+  <a class="primary" aria-label="Download" href="./SmartIBANInput.zip" download>@icon(download) Download</a></div>
+</nav></header>
+<main id="demo">
+<div id="waves" aria-hidden="true"></div>
+<div class="wrap">
+<section class="intro"><h1>IBAN <span>Playground</span></h1>
+<p>Teste Formatierung, Tastaturwechsel und Prüfsumme direkt im Browser.</p></section>
+<section class="play card" aria-label="Interaktive Demo">
+<div id="tabs" aria-label="Framework wählen">
+<button data-name="Vanilla JS" aria-pressed="true"><img src="javascript.svg" alt="">Vanilla JS</button>
+<button data-name="React"><img src="react.svg" alt="">React</button>
+<button data-name="Vue"><img src="vuedotjs.svg" alt="">Vue</button>
+<button data-name="Angular"><img src="angular.svg" alt="">Angular</button>
+<button data-name="Web Component">@icon(blocks) Web Component</button>
+</div>
+<div class="mobile-tab">
+  <label for="framework">Framework</label>
+  <div class="select"><select id="framework"></select>@icon(chevron-down)</div>
+</div>
+<div class="split">
+<form id="editor" autocomplete="off">
+  <div class="line"><label for="iban">IBAN</label><button id="clear" type="button">@icon(rotate-ccw) Leeren</button></div>
+  <div class="field"><div id="mount"></div><span class="good">@icon(circle-check)</span><span class="bad">@icon(circle-alert)</span></div>
+  <div id="guidance"></div>
+  <div id="suggest"></div><div id="digits"></div>
+  <div class="examples"><button type="button" id="gb">🇬🇧 GB</button><button type="button" id="de">🇩🇪 DE</button><button type="button" id="fr">🇫🇷 FR</button><button type="button" id="bad">@icon(circle-x) Fehler</button>
+  <button type="button" id="countries">Alle @count Länder @icon(chevron-down)</button></div>
+  <div class="raw"><div><small>Ohne Leerzeichen</small><output id="compact"></output></div>
+  <button type="submit" id="copy" class="icon" aria-label="IBAN kopieren" title="IBAN kopieren">@icon(copy)</button></div>
+</form>
+<aside>
+  <h2><i></i> Live-Status</h2>
+  <dl>
+    <div><dt>@icon(globe) Land</dt><dd id="country"></dd></div>
+    <div><dt>@icon(hash) Zeichen</dt><dd id="length"></dd></div>
+    <div><dt>@icon(keyboard) Tastaturtyp</dt><dd id="keyboard"></dd></div>
+    <div><dt>@icon(shield-check) Prüfsumme</dt><dd id="checksum" role="status"></dd></div>
+  </dl>
+</aside>
+</div></section>
+<p class="private">@icon(lock-keyhole) Deine Eingabe bleibt auf diesem Gerät.</p>
+<section id="integration">
+<div class="line"><h2>Integration</h2><div class="select">@icon(code-xml)<select id="platform" aria-label="Plattform"></select>@icon(chevron-down)</div></div>
+<div class="code"><div class="line"><span id="filename"></span><button id="snippet">@icon(copy) Code kopieren</button></div><pre><code></code></pre></div>
+<div class="fileline"><a id="file" download>@icon(file-down)<span></span></a><a href="./SingleFile.md" download>Einbindungsanleitung @icon(download)</a></div>
+</section>
+<footer><a href="https://github.com/pke/SmartIBANInput">GitHub</a> · <a href="./LICENSE.txt">MIT</a> · <a href="./IBAN-NOTICE.md">SWIFT-Register @release</a><p>Geprüft werden Format und Prüfsumme. Ob das Konto existiert, lässt sich daraus nicht ableiten.</p></footer>
+</div>
+</main>
+<dialog aria-labelledby="all"><div class="line"><h2 id="all">Länderbeispiele</h2><button class="icon" id="close" aria-label="Schließen">@icon(x)</button></div>
+<input id="search" type="search" aria-label="Land suchen" autocomplete="off" placeholder="Land oder Ländercode suchen" autofocus><div id="list"></div></dialog>
+<div role="status" id="toast"></div>
+</body></html>
